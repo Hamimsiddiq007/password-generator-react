@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 
 const App = () => {
 
@@ -23,6 +23,10 @@ const App = () => {
 
   }, [length, numAllow, charAllow, setPassword])
 
+  useEffect(() => {
+    generatePassword()
+  }, [length, numAllow, charAllow, generatePassword])
+
   return (
     <div>
       <div className="w-full max-w-md mx-auto text-center shadow-md rounded-lg px-6 py-4 mt-8 text-gray-500 bg-gray-600">
@@ -35,6 +39,35 @@ const App = () => {
           readOnly
           />
           <button className='outline-none bg-blue-700 text-white px-3 py-0.5 shrink-0'>copy</button>
+        </div>
+        <div className="flex text-sm gap-x-2">
+          <div className="flex items-center gap-x-1">
+            <input 
+            type="range" 
+            min={6}
+            max={50}
+            value={length}
+            className='cursor-pointer'
+            onChange={(e) => setLength(Number(e.target.value))}
+            />
+            <label className='text-orange-500 font-bold'>Length: {length}</label>
+          </div>
+          <div className="flex items-center gap-x-1">
+            <input type="checkbox"
+            defaultChecked={numAllow}
+            id="numbers"
+            onChange={(e) => setNumAllow(e.target.checked)}
+            />
+            <label htmlFor="numbers" className='text-orange-500 font-bold'>Numbers</label>
+          </div>
+          <div className="flex items-center gap-x-1">
+            <input type="checkbox"
+            defaultChecked={charAllow}
+            id="characters"
+            onChange={() => setCharAllow((prev) => !prev)}
+            />
+            <label htmlFor="characters" className='text-orange-500 font-bold'>Characters</label>
+          </div>
         </div>
       </div>
     </div>
