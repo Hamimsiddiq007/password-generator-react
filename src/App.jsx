@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 
 const App = () => {
 
@@ -6,6 +6,15 @@ const App = () => {
   const [numAllow, setNumAllow] = useState(false)
   const [charAllow, setCharAllow] = useState(false)
   const [password, setPassword] = useState('')
+
+  const passwordRef = useRef(null)
+
+  const copyPassword = useCallback(() => {
+    window.navigator.clipboard.writeText(password)
+    passwordRef.current?.select()
+    passwordRef.current?.setSelectionRange(0, 100)
+  }, [password])
+
 
   const generatePassword = useCallback(() => {
     let pass = ''
@@ -37,8 +46,9 @@ const App = () => {
           className='w-full outline-none bg-amber-50 px-3 py-1'
           placeholder='Password'
           readOnly
+          ref={passwordRef}
           />
-          <button className='outline-none bg-blue-700 text-white px-3 py-0.5 shrink-0'>copy</button>
+          <button onClick={copyPassword} className='outline-none bg-blue-700 text-white px-3 py-0.5 shrink-0'>copy</button>
         </div>
         <div className="flex text-sm gap-x-2">
           <div className="flex items-center gap-x-1">
